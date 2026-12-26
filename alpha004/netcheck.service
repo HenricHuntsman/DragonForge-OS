@@ -1,0 +1,15 @@
+[Unit]
+Description=DragonForge optional guest IPv4 connectivity evidence
+ConditionKernelCommandLine=dragonforge.internet=1
+After=network.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/dragonforge-netcheck --wait
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+RuntimeMaxSec=65
+
+[Install]
+WantedBy=multi-user.target
